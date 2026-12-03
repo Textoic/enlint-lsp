@@ -216,7 +216,7 @@ describe("language server", () => {
     const diagnostics = await open(
       client,
       uri,
-      "The room was very dirty. The hall was very dirty. The yard was very big.",
+      "The room upstairs was very dirty after the party. The hall by the door was very dirty as well. The yard behind the house was very big for a city.",
     );
     const [first] = diagnostics;
     const actions: CodeAction[] = await client.connection.sendRequest(

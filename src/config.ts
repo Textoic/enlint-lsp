@@ -148,17 +148,16 @@ const ignoredCasesOf = (resolved: ResolvedConfig): IgnoredCases =>
       .map(([id, rule]) => [id, rule.ignore]),
   );
 
-export const toEnlintConfig = (resolved: ResolvedConfig): Config =>
-  ({
-    locale: resolved.locale,
-    ignore: ignoredCasesOf(resolved),
-    ...Object.fromEntries(
-      Object.entries(resolved.rules).map(([id, rule]) => [
-        id,
-        hasOptions(rule.options) ? rule.options : true,
-      ]),
-    ),
-  }) as Config;
+export const toEnlintConfig = (resolved: ResolvedConfig): Config => ({
+  locale: resolved.locale,
+  ignore: ignoredCasesOf(resolved),
+  ...Object.fromEntries(
+    Object.entries(resolved.rules).map(([id, rule]) => [
+      id,
+      hasOptions(rule.options) ? rule.options : true,
+    ]),
+  ),
+});
 
 const ruleSettingOf = (config: TextoicConfig, rule: string): RuleSetting =>
   config.rules?.[rule] ?? "warn";

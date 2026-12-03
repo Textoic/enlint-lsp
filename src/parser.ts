@@ -1,5 +1,4 @@
 import artisan, {
-  type Dictionary,
   type FeatureWeights,
   type LexicalProps,
 } from "@textoic/artisan";
@@ -19,12 +18,12 @@ export type ParserData = {
 const unwrapped = (stored: StoredWeights = {}): FeatureWeights =>
   "weights" in stored && typeof stored.weights === "object"
     ? (stored.weights as FeatureWeights)
-    : (stored as FeatureWeights);
+    : stored;
 
 export const createParser = ({ dictionary, weights }: ParserData): Parser => {
   const options = {
-    dictionary: new Map(dictionary) as Dictionary,
+    dictionary: new Map(dictionary),
     weights: unwrapped(weights),
   };
-  return (text) => artisan(text, options) as unknown as ParsedToken[][];
+  return (text) => artisan(text, options);
 };

@@ -178,7 +178,7 @@ describe("providers", () => {
       );
     const complete = completionFor(
       { kind: "ollama", model: "qwen" },
-      fakeFetch as typeof fetch,
+      fakeFetch,
     );
     await assert.rejects(complete({ messages: [], maxOutputTokens: 10 }), {
       name: "AbortError",
@@ -355,7 +355,7 @@ describe("rewriteDocument", () => {
         Promise.resolve({ content: "Two good.", truncated: false }),
       lint: (input: string) =>
         input === text
-          ? [problem(4, 7), { ...problem(22, 25), id: "no-similes" as never }]
+          ? [problem(4, 7), { ...problem(22, 25), id: "no-similes" }]
           : [],
       scope: { rule: "no-similes" },
       limits: { maxWords: 2, maxChars: 100, maxProblems: 100 },

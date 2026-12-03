@@ -42,7 +42,7 @@ const dirtyHall = fixed({
   key: "dirty",
 });
 const unfixable: LintError = {
-  id: "no-similes" as LintError["id"],
+  id: "no-similes",
   start: 0,
   end: 8,
   message: "m",
