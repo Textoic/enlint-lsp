@@ -7,6 +7,13 @@ finding each.
 
 ## Log
 
+### 2026-12-04, pass weights.json as shipped
+
+artisan now reads the `{ featureSet, weights }` file itself and throws on
+anything else, so this repo no longer unwraps it. Before, a caller that passed
+the file whole got the rules-alone parse with no error (see artisan's
+`docs/architecture.md`, same date).
+
 ### 2026-09-30, rewrite all works in chunks of about 500 words, and "apply all" fixes first
 
 One model call per paragraph failed two ways. textoic.com caps a passage at
