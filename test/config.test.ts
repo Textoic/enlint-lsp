@@ -49,6 +49,16 @@ describe("resolveConfig", () => {
     assert.equal(rules["no-triads"]?.severity, "info");
   });
 
+  it("loads a rule moved to the style guide without a problem", () => {
+    const { rules, problems } = resolveConfig({
+      extends: "ai",
+      rules: { "no-staccato-runs": "error", "no-vague-actors": "off" },
+    });
+    assert.deepEqual(problems, []);
+    assert.ok(!Object.keys(rules).includes("no-staccato-runs"));
+    assert.equal(rules["no-triads"]?.severity, "warn");
+  });
+
   it("turns every rule on with the all preset", () => {
     const { rules } = resolveConfig({ extends: "all" });
     assert.equal(rules["no-mixed-dialects"]?.severity, "warn");

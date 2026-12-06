@@ -39,6 +39,19 @@ Remove absolute phrases: "We scrambled along the shore, the waves splashing at o
 
 Remove em dashes and en dashes. Use full stops or commas to delimit clauses or asides.
 
+## AI mannerisms
+
+The linter does not flag these, so watch for them yourself and never add them:
+
+1. Announcements: "Here's X:" announces what comes next instead of saying it. Open with the thing directly.
+2. Deny, then assert: "It doesn't challenge anything. It just costs money." is "not X, it is Y" with a full stop in the middle. Say only what the thing does: "It costs money."
+3. Circular reasons: a reason that repeats the claim only sounds like an argument, as in "You felt nothing because there was nothing there to feel." Say the claim once, or give a reason that adds something.
+4. Clipped runs: three or more clipped sentences in a row, as in "I looked at the blue. It was blue. I walked away." Join two of them, or say the whole thing in one ordinary sentence.
+5. Verdict closers: a paragraph that ends on a short verdict such as "That's the whole game." is a one-liner that tries to make the writer sound smart. End on the last line that carries a fact.
+6. Reveal frames: "X is the one that..." or "X was what..." holds the point back for a reveal. "The trodden path is the one most people take" becomes "Most people take the trodden path."
+7. Unnamed somebody: "somebody" and "someone" stand in for an actor the writer avoids naming, especially when criticizing, as in "Someone decided the old rules were fine." Name who did it.
+8. Named feelings: "A wave of relief washed over her." names a feeling instead of showing it. Show what the person does or notices, or cut the line if the scene already shows it.
+
 ## Document structure
 
 Avoid lists and list-like paragraphs. Don't use headings or bold around one phrase to introduce each "key concept". Human writing is lumpy: some ideas need several paragraphs, others one sentence at the end of another paragraph.

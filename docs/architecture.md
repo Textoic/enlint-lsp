@@ -7,6 +7,16 @@ finding each.
 
 ## Log
 
+### 2026-12-06, eight AI mannerisms live only in the style guide
+
+enlint dropped eight pattern rules (announcements, deny-then-assert pairs,
+circular reasons, clipped runs, verdict closers, reveal frames, an unnamed
+"somebody", named feelings). The owner wants rewrites to avoid them without
+the checker flagging them, so `assets/style-guide.md` gains
+an "AI mannerisms" section that lists them with the owner's wording. enlint's
+`replacedRuleIds` maps each old id to no rule, so `resolveConfig` loads a saved
+config that names one without a problem report.
+
 ### 2026-12-06, each preset keeps its own rule choices
 
 The owner wants the editors to keep separate rule choices for human writing
