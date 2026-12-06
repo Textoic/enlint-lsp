@@ -121,6 +121,8 @@ export class Workspace {
       uri: document.uri,
       version: document.version,
       problems: diagnostics.length,
+      locale: run.locale,
+      localeDetected: run.localeDetected,
       parsedBlocks: run.parsedBlocks,
       reusedBlocks: run.reusedBlocks,
       durationMs: Date.now() - started,

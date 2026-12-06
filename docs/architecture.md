@@ -7,6 +7,23 @@ finding each.
 
 ## Log
 
+### 2026-12-06, presets human and ai, and an auto locale
+
+enlint 0.3.0 defines the presets (`human`, the default, and `ai`) and a
+severity per rule, so `presetSeverity` here reads them instead of mapping
+enlint's booleans to `warn`. `recommended` stays as an old name for `human`,
+and `all` still turns every rule on at `warn`.
+
+enlint split `no-bad-sentence-structures` into 19 rules. `resolveConfig`
+expands that id to the rules in `replacedRuleIds` before merging, so an old
+config keeps working and a later entry for a single split rule still wins.
+
+The default locale is now `auto`: `DocumentLinter.lint` runs enlint's
+`preferredDialect` over the parsed document and lints with that locale. It
+reports the choice in `lintStats` (`locale`, `localeDetected`) for the editors
+to label. The detection reuses the parse, so it costs four extra passes of the
+dialect rule and no extra parsing.
+
 ### 2026-12-04, pass weights.json as shipped
 
 artisan now reads the `{ featureSet, weights }` file itself and throws on

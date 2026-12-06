@@ -11,10 +11,39 @@ import {
 } from "../src/config.js";
 
 describe("resolveConfig", () => {
-  it("starts from enlint's defaults", () => {
-    const { rules } = resolveConfig();
+  it("starts from the human preset", () => {
+    const { preset, rules, locale } = resolveConfig();
+    assert.equal(preset, "human");
+    assert.equal(locale, "auto");
     assert.equal(rules["no-passive-sentences"]?.severity, "warn");
-    assert.equal(rules["no-mixed-dialects"], undefined);
+    assert.equal(rules["no-convoluted-sentences"]?.severity, "info");
+    assert.equal(rules["no-similes"], undefined);
+    assert.equal(rules["no-triads"], undefined);
+  });
+
+  it("adds the AI-mannerism rules with the ai preset", () => {
+    const { rules } = resolveConfig({ extends: "ai" });
+    assert.equal(rules["no-similes"]?.severity, "info");
+    assert.equal(rules["no-triads"]?.severity, "warn");
+    assert.equal(rules["no-absolute-phrases"]?.severity, "warn");
+  });
+
+  it("reads recommended as the human preset", () => {
+    assert.deepEqual(
+      resolveConfig({ extends: "recommended" }).rules,
+      resolveConfig().rules,
+    );
+  });
+
+  it("sets every split rule through the old sentence-structure id", () => {
+    const { rules, problems } = resolveConfig({
+      extends: "ai",
+      rules: { "no-bad-sentence-structures": "off", "no-triads": "info" },
+    });
+    assert.deepEqual(problems, []);
+    assert.equal(rules["no-staged-examples"], undefined);
+    assert.equal(rules["no-not-just-but"], undefined);
+    assert.equal(rules["no-triads"]?.severity, "info");
   });
 
   it("turns every rule on with the all preset", () => {
@@ -64,7 +93,7 @@ describe("resolveConfig", () => {
       },
     });
     assert.equal(problems.length, 2);
-    assert.equal(rules["no-similes"]?.severity, "warn");
+    assert.equal(rules["no-similes"], undefined);
   });
 });
 

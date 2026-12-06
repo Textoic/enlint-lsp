@@ -1,7 +1,12 @@
-import { defaults, ErrorId } from "@textoic/enlint";
+import {
+  ErrorId,
+  presetSeverity as enlintPresetSeverity,
+  replacedRuleIds,
+  type Severity,
+} from "@textoic/enlint";
 import type { Config, IgnoredCases } from "@textoic/enlint/types";
 
-export type Severity = "off" | "hint" | "info" | "warn" | "error";
+export type { Severity };
 
 export type ActiveSeverity = Exclude<Severity, "off">;
 
@@ -9,7 +14,11 @@ export type RuleOptions = { ignore?: string[] } & Record<string, unknown>;
 
 export type RuleSetting = Severity | [Severity] | [Severity, RuleOptions];
 
-export type Preset = "recommended" | "all";
+export type Preset = "human" | "ai" | "recommended" | "all";
+
+export const defaultPreset: Preset = "human";
+
+export const autoLocale = "auto";
 
 export type TextoicConfig = {
   extends?: Preset;
@@ -24,6 +33,7 @@ export type ResolvedRule = {
 };
 
 export type ResolvedConfig = {
+  preset: Preset;
   locale: string;
   rules: Partial<Record<ErrorId, ResolvedRule>>;
   problems: string[];
@@ -42,13 +52,20 @@ export const ruleIds: ErrorId[] = Object.values(ErrorId);
 const isRuleId = (id: string): id is ErrorId =>
   (ruleIds as string[]).includes(id);
 
+const rulesNamedBy = (id: string): string[] => replacedRuleIds[id] ?? [id];
+
 const isSeverity = (value: unknown): value is Severity =>
   severities.includes(value as Severity);
 
 const presetSeverity: Record<Preset, (id: ErrorId) => Severity> = {
-  recommended: (id) => (defaults[id] === true ? "warn" : "off"),
+  human: (id) => enlintPresetSeverity("human", id),
+  ai: (id) => enlintPresetSeverity("ai", id),
+  recommended: (id) => enlintPresetSeverity("human", id),
   all: () => "warn",
 };
+
+export const severityInPreset = (preset: Preset, id: ErrorId): Severity =>
+  presetSeverity[preset](id);
 
 const presetRules = (preset: Preset): Record<string, RuleState> =>
   Object.fromEntries(
@@ -92,31 +109,30 @@ const problemWith = (id: string, setting: RuleSetting) => {
 
 type Merged = { rules: Record<string, RuleState>; problems: string[] };
 
-const applyLayer = (merged: Merged, layer: TextoicConfig): Merged =>
-  Object.entries(layer.rules ?? {}).reduce(
-    ({ rules, problems }: Merged, [id, setting]) => {
-      const problem = problemWith(id, setting);
-      return problem == null
-        ? {
-            rules: { ...rules, [id]: mergedRule(rules[id], setting) },
-            problems,
-          }
-        : { rules, problems: [...problems, problem] };
-    },
-    merged,
+const settingsOf = (layer: TextoicConfig): [string, RuleSetting][] =>
+  Object.entries(layer.rules ?? {}).flatMap(([id, setting]) =>
+    rulesNamedBy(id).map((named): [string, RuleSetting] => [named, setting]),
   );
 
-const presetOf = (layers: TextoicConfig[]): Preset =>
+const applyLayer = (merged: Merged, layer: TextoicConfig): Merged =>
+  settingsOf(layer).reduce(({ rules, problems }: Merged, [id, setting]) => {
+    const problem = problemWith(id, setting);
+    return problem == null
+      ? {
+          rules: { ...rules, [id]: mergedRule(rules[id], setting) },
+          problems,
+        }
+      : { rules, problems: [...problems, problem] };
+  }, merged);
+
+export const presetOf = (layers: (TextoicConfig | undefined)[]): Preset =>
   layers.reduce(
-    (preset: Preset, layer) => layer.extends ?? preset,
-    "recommended",
+    (preset: Preset, layer) => layer?.extends ?? preset,
+    defaultPreset,
   );
 
 const localeOf = (layers: TextoicConfig[]) =>
-  layers.reduce(
-    (locale: string, layer) => layer.locale ?? locale,
-    defaults.locale ?? "en-US",
-  );
+  layers.reduce((locale: string, layer) => layer.locale ?? locale, autoLocale);
 
 const isActive = (
   entry: [string, RuleState],
@@ -127,11 +143,13 @@ export const resolveConfig = (
   ...given: (TextoicConfig | undefined)[]
 ): ResolvedConfig => {
   const layers = given.filter((layer): layer is TextoicConfig => layer != null);
+  const preset = presetOf(layers);
   const { rules, problems } = layers.reduce(applyLayer, {
-    rules: presetRules(presetOf(layers)),
+    rules: presetRules(preset),
     problems: [],
   });
   return {
+    preset,
     locale: localeOf(layers),
     rules: Object.fromEntries(Object.entries(rules).filter(isActive)),
     problems,
@@ -170,6 +188,16 @@ const withRule = (
   ...config,
   rules: { ...config.rules, [rule]: setting },
 });
+
+export const withPreset = (
+  config: TextoicConfig,
+  preset: Preset,
+): TextoicConfig => ({ ...config, extends: preset });
+
+export const withLocale = (
+  config: TextoicConfig,
+  locale: string,
+): TextoicConfig => ({ ...config, locale });
 
 export const withSeverity = (
   config: TextoicConfig,

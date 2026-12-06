@@ -69,6 +69,8 @@ export type LintStats = {
   uri: string;
   version: number;
   problems: number;
+  locale?: string;
+  localeDetected?: boolean;
   parsedBlocks: number;
   reusedBlocks: number;
   durationMs: number;

@@ -1,4 +1,4 @@
-import lint from "@textoic/enlint";
+import lint, { preferredDialect } from "@textoic/enlint";
 import type { Config, LintError, ParsedToken } from "@textoic/enlint/types";
 import { blocks, type Block, type TextFormat } from "./markdown.js";
 import type { Parser } from "./parser.js";
@@ -7,6 +7,8 @@ type Parsed = ParsedToken[][];
 
 export type LintRun = {
   problems: LintError[];
+  locale: string;
+  localeDetected: boolean;
   parsedBlocks: number;
   reusedBlocks: number;
 };
@@ -18,6 +20,11 @@ const shifted = (sentences: Parsed, by: number): Parsed =>
       misc: { ...token.misc, at: token.misc.at + by },
     })),
   );
+
+const localeFor = (sentences: Parsed, { locale }: Config) =>
+  locale == null || locale === "auto"
+    ? { locale: preferredDialect(sentences), localeDetected: true }
+    : { locale, localeDetected: false };
 
 export class DocumentLinter {
   private readonly parse: Parser;
@@ -37,8 +44,11 @@ export class DocumentLinter {
       this.cache.has(blockText),
     ).length;
     this.cache = next;
+    const { locale, localeDetected } = localeFor(sentences, config);
     return {
-      problems: lint(sentences, config),
+      problems: lint(sentences, { ...config, locale }),
+      locale,
+      localeDetected,
       parsedBlocks: found.length - reusedBlocks,
       reusedBlocks,
     };

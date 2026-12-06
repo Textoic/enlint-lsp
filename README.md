@@ -27,8 +27,8 @@ overrides severity and options, and ignored cases add up across layers.
 
 ```json
 {
-  "extends": "recommended",
-  "locale": "en-US",
+  "extends": "human",
+  "locale": "auto",
   "rules": {
     "no-passive-sentences": "off",
     "no-mixed-dialects": "warn",
@@ -41,9 +41,16 @@ overrides severity and options, and ignored cases add up across layers.
 
 | Key       | Values                                                                      |
 | --------- | --------------------------------------------------------------------------- |
-| `extends` | `recommended` (enlint's defaults, the default) or `all` (every rule on)     |
-| `locale`  | `en-US` or `en-GB`; `no-mixed-dialects` flags the other spelling            |
+| `extends` | `human` (the default), `ai` (adds the rules aimed at AI mannerisms), `all` (every rule on, as `warn`); `recommended` is an old name for `human` |
+| `locale`  | `auto` (the default: the dialect with the fewest `no-mixed-dialects` reports in each document), `en-US`, `en-GB`, `en-CA` or `en-AU` |
 | `rules`   | severity `off`, `hint`, `info`, `warn` or `error`, or `[severity, options]` |
+
+The presets come from enlint (`presetSeverity`), so every editor shows the same
+severities. The old rule id `no-bad-sentence-structures` still works in a
+config: it sets every rule it was split into (`replacedRuleIds` in enlint), and
+a later entry for one of those rules overrides it. `lintStats` reports the
+locale each run used, and `localeDetected` says whether it came from `auto`, so
+an editor can label a detected dialect.
 
 `ignore` works on the three rules with cases: `no-bad-words` (the expression,
 as listed in [enlint's catalog](https://github.com/Textoic/enlint#the-rule-catalog)),
@@ -110,7 +117,7 @@ Custom methods:
 | `enlint/fixAll`          | request   | `{ uri, scope? }`                                                    | `{ edits, remaining }`: the fixes to apply, and how many problems in the scope need a rewrite |
 | `enlint/rewriteAll`      | request   | `{ uri, provider, scope? }`                                          | `{ rewrites }`, one per chunk with a problem                                                  |
 | `enlint/rewriteProgress` | notify    | `{ uri, done, total, rewrite?, index? }`                             | each finished chunk comes with its rewrite                                                    |
-| `enlint/lintStats`       | notify    | `{ uri, version, problems, parsedBlocks, reusedBlocks, durationMs }` |                                                                                               |
+| `enlint/lintStats`       | notify    | `{ uri, version, problems, locale, localeDetected, parsedBlocks, reusedBlocks, durationMs }` |                                                                                               |
 
 `provider` is `{ kind: "ollama", model, baseUrl? }` or
 `{ kind: "openrouter", model, apiKey }`. The server widens the range to its
