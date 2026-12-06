@@ -7,6 +7,23 @@ finding each.
 
 ## Log
 
+### 2026-12-06, each preset keeps its own rule choices
+
+The owner wants the editors to keep separate rule choices for human writing
+and AI editing. `TextoicConfig` has an optional `presetRules` field for this.
+`rules` always holds the choices of the preset in use. `presetRules` holds the
+choices of the other presets, keyed by preset name.
+
+`switchPreset` stores the current `rules` under the preset being left and
+loads the saved rules of the new one, or none. `recommended` is the old name of
+`human`, so its rules are stored under `human`. `resetToPreset` empties `rules`
+and leaves the other presets alone. The locale is shared by all presets.
+
+`resolveConfig` never reads `presetRules`, so a stored choice for another preset
+cannot leak into linting. A `textoic.config.json` has no reason to carry the
+field; only the editors write it. `withPreset` still exists for callers that
+want to change the preset and keep the rules, such as a project config.
+
 ### 2026-12-06, presets human and ai, and an auto locale
 
 enlint 0.3.0 defines the presets (`human`, the default, and `ai`) and a

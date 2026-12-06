@@ -20,10 +20,13 @@ export const defaultPreset: Preset = "human";
 
 export const autoLocale = "auto";
 
+export type RuleSettings = Record<string, RuleSetting>;
+
 export type TextoicConfig = {
   extends?: Preset;
   locale?: string;
-  rules?: Record<string, RuleSetting>;
+  rules?: RuleSettings;
+  presetRules?: Partial<Record<Preset, RuleSettings>>;
 };
 
 export type ResolvedRule = {
@@ -193,6 +196,39 @@ export const withPreset = (
   config: TextoicConfig,
   preset: Preset,
 ): TextoicConfig => ({ ...config, extends: preset });
+
+const storedUnder = (preset: Preset): Preset =>
+  preset === "recommended" ? "human" : preset;
+
+const withoutEmpty = (saved: Partial<Record<Preset, RuleSettings>>) =>
+  Object.fromEntries(
+    Object.entries(saved).filter(([, rules]) => Object.keys(rules).length > 0),
+  );
+
+export const switchPreset = (
+  config: TextoicConfig,
+  preset: Preset,
+): TextoicConfig => {
+  const saved = {
+    ...config.presetRules,
+    [storedUnder(presetOf([config]))]: config.rules ?? {},
+  };
+  const { [storedUnder(preset)]: rules = {}, ...others } = saved;
+  return {
+    ...config,
+    extends: preset,
+    rules,
+    presetRules: withoutEmpty(others),
+  };
+};
+
+export const resetToPreset = (config: TextoicConfig): TextoicConfig => ({
+  ...config,
+  rules: {},
+});
+
+export const hasOwnRules = (config: TextoicConfig) =>
+  Object.keys(config.rules ?? {}).length > 0;
 
 export const withLocale = (
   config: TextoicConfig,

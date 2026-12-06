@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  hasOwnRules,
   ignoredCasesIn,
+  resetToPreset,
   resolveConfig,
+  switchPreset,
   severityIn,
   toEnlintConfig,
   withIgnoredCase,
@@ -138,5 +141,66 @@ describe("config edits", () => {
 
   it("reports no severity for a rule the config does not name", () => {
     assert.equal(severityIn({}, "no-similes"), undefined);
+  });
+});
+
+describe("rules kept per preset", () => {
+  const human = {
+    extends: "human" as const,
+    locale: "en-GB",
+    rules: { "no-similes": "warn" as const },
+  };
+
+  it("loads nothing for a preset that has no saved rules", () => {
+    const ai = switchPreset(human, "ai");
+    assert.equal(ai.extends, "ai");
+    assert.deepEqual(ai.rules, {});
+    assert.deepEqual(ai.presetRules, { human: { "no-similes": "warn" } });
+    assert.equal(ai.locale, "en-GB");
+  });
+
+  it("gives each preset back its own rules", () => {
+    const ai = switchPreset(human, "ai");
+    const edited = withSeverity(ai, "no-passive-sentences", "off");
+    const back = switchPreset(edited, "human");
+    assert.deepEqual(back.rules, { "no-similes": "warn" });
+    assert.deepEqual(back.presetRules, {
+      ai: { "no-passive-sentences": "off" },
+    });
+    assert.deepEqual(switchPreset(back, "ai").rules, {
+      "no-passive-sentences": "off",
+    });
+  });
+
+  it("keeps the old recommended preset's rules as the human ones", () => {
+    const old = {
+      extends: "recommended" as const,
+      rules: { "no-similes": "error" as const },
+    };
+    const ai = switchPreset(old, "ai");
+    assert.deepEqual(switchPreset(ai, "human").rules, {
+      "no-similes": "error",
+    });
+  });
+
+  it("resets only the current preset", () => {
+    const both = switchPreset(switchPreset(human, "ai"), "human");
+    const withAi = {
+      ...both,
+      presetRules: { ai: { "no-triads": "off" as const } },
+    };
+    const reset = resetToPreset(withAi);
+    assert.equal(hasOwnRules(reset), false);
+    assert.deepEqual(reset.presetRules, { ai: { "no-triads": "off" } });
+    assert.equal(resolveConfig(reset).rules["no-similes"], undefined);
+  });
+
+  it("is ignored when the config is resolved", () => {
+    const resolved = resolveConfig({
+      extends: "human",
+      presetRules: { ai: { "no-passive-sentences": "error" } },
+    });
+    assert.equal(resolved.problems.length, 0);
+    assert.equal(resolved.rules["no-passive-sentences"]?.severity, "warn");
   });
 });
