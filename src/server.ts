@@ -9,6 +9,7 @@ import {
   type InitializeResult,
 } from "vscode-languageserver";
 import { TextDocument } from "vscode-languageserver-textdocument";
+import { VERSION } from "./version.js";
 import {
   resolveConfig,
   toEnlintConfig,
@@ -270,7 +271,7 @@ const initialize =
         textDocumentSync: TextDocumentSyncKind.Incremental,
         codeActionProvider: { codeActionKinds: ["quickfix"] },
       },
-      serverInfo: { name: "enlint-lsp", version: "0.1.0" },
+      serverInfo: { name: "enlint-lsp", version: VERSION },
     };
   };
 

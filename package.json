@@ -1,6 +1,6 @@
 {
   "name": "@textoic/enlint-lsp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "The enlint language server: incremental prose linting, quick fixes, ignorable cases and verified AI rewrites for any LSP client.",
   "keywords": [
     "lsp",
@@ -78,11 +78,12 @@
     "start": "node ./dist/node/cli.js --stdio",
     "test": "node --test --import tsx/esm test/**/*.test.ts",
     "test-file": "node --test --import tsx/esm",
-    "typecheck": "tsc --build --force"
+    "typecheck": "tsc --build --force",
+    "version": "node tools/write-version.js && git add src/version.ts"
   },
   "dependencies": {
     "@textoic/artisan": "^0.1.2",
-    "@textoic/enlint": "^0.3.0",
+    "@textoic/enlint": "^0.3.1",
     "vscode-languageserver": "10.1.2",
     "vscode-languageserver-textdocument": "1.0.16"
   },

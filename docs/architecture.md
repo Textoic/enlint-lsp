@@ -7,6 +7,15 @@ finding each.
 
 ## Log
 
+### 2026-12-06, serverInfo reports the package version
+
+The server answered `initialize` with version 0.1.0 through 0.3.0, because the
+number was typed into `server.ts`. `src/` also runs in a browser worker and
+cannot read `package.json` at run time, so the version lives in
+`src/version.ts`. `npm version` runs `tools/write-version.js`, which writes the
+file from `package.json` and stages it; `test/version.test.ts` fails when the
+two differ, which catches a version edited by hand.
+
 ### 2026-12-06, eight AI mannerisms live only in the style guide
 
 enlint dropped eight pattern rules (announcements, deny-then-assert pairs,
