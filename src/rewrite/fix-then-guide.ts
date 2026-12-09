@@ -114,15 +114,11 @@ const guidedFrom = (fixed: FixAnswer, applied: GuidelineRewrite): FixAnswer => {
 const skipsTheGuidelines = (request: FixRequest, fixed: FixAnswer) =>
   !request.guidelines || fixed.truncated || fixed.replacement.trim() === "";
 
-export const fixThenApplyGuidelines = async (
-  request: FixRequest,
+export const guidelinesAfterFix = async (
+  fixed: FixAnswer,
   dependencies: FixDependencies,
+  keepsTheFixOnFailure: boolean,
 ): Promise<FixAnswer> => {
-  const fixed = await fixProblems(request, dependencies);
-  if (skipsTheGuidelines(request, fixed)) {
-    return fixed;
-  }
-
   try {
     const applied = await applyGuidelines(fixed.replacement, {
       ...dependencies,
@@ -130,10 +126,20 @@ export const fixThenApplyGuidelines = async (
     });
     return guidedFrom(fixed, applied);
   } catch (cause) {
-    if (isAbort(cause, dependencies.signal) || request.problems.length === 0) {
+    if (isAbort(cause, dependencies.signal) || !keepsTheFixOnFailure) {
       throw cause;
     }
 
     return withoutTheGuidelines(fixed, failureReason(cause));
   }
+};
+
+export const fixThenApplyGuidelines = async (
+  request: FixRequest,
+  dependencies: FixDependencies,
+): Promise<FixAnswer> => {
+  const fixed = await fixProblems(request, dependencies);
+  return skipsTheGuidelines(request, fixed)
+    ? fixed
+    : guidelinesAfterFix(fixed, dependencies, request.problems.length > 0);
 };

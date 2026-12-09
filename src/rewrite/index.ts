@@ -6,6 +6,7 @@ import {
   rewriteMessages,
   type Span,
 } from "./prompt.js";
+import { guidelinesAfterFix, type FixAnswer } from "./fix-then-guide.js";
 import type { Complete, Completion } from "./providers.js";
 import { styleGuide } from "./style-guide.js";
 
@@ -27,6 +28,7 @@ export type Rewrite = Span & {
   accepted: boolean;
   reason?: string;
   costUsd?: number;
+  guidelinesFailed?: string;
 };
 
 export type Lint = (text: string) => LintError[] | Promise<LintError[]>;
@@ -35,6 +37,7 @@ export type RewriteDependencies = {
   complete: Complete;
   lint: Lint;
   guide?: string;
+  guidelines?: boolean;
   signal?: AbortSignal;
 };
 
@@ -87,7 +90,12 @@ const within =
   (problem: LintError) =>
     problem.start >= start && problem.end <= end;
 
-const judged = (span: Span, original: string, verdict: Verdict): Rewrite => {
+const judged = (
+  span: Span,
+  original: string,
+  verdict: Verdict,
+  guidelinesFailed?: string,
+): Rewrite => {
   const reason = rejectionOf(verdict);
   const { replacement, before, after, completion } = verdict;
   return {
@@ -99,20 +107,46 @@ const judged = (span: Span, original: string, verdict: Verdict): Rewrite => {
     accepted: reason == null,
     ...(reason == null ? {} : { reason }),
     ...(completion.costUsd == null ? {} : { costUsd: completion.costUsd }),
+    ...(guidelinesFailed == null ? {} : { guidelinesFailed }),
   };
 };
 
 export const problemsWithin = (span: Span, problems: LintError[]) =>
   problems.filter(within(span));
 
+const answerOf = ({ content, truncated, costUsd }: Completion): FixAnswer => ({
+  replacement: cleanedAnswer(content),
+  truncated,
+  ...(costUsd == null ? {} : { costUsd }),
+});
+
+const completionOf = ({
+  replacement,
+  truncated,
+  costUsd,
+}: FixAnswer): Completion => ({
+  content: replacement,
+  truncated,
+  ...(costUsd == null ? {} : { costUsd }),
+});
+
+const guidedAnswer = (
+  fixed: FixAnswer,
+  { complete, guidelines, signal }: RewriteDependencies,
+) =>
+  guidelines === true && !fixed.truncated && fixed.replacement !== ""
+    ? guidelinesAfterFix(fixed, { complete, signal }, true)
+    : Promise.resolve(fixed);
+
 export const rewriteSpan = async (
   text: string,
   span: Span,
   before: LintError[],
-  { complete, lint, guide, signal }: RewriteDependencies,
+  dependencies: RewriteDependencies,
 ): Promise<Rewrite> => {
+  const { complete, lint, guide, signal } = dependencies;
   const original = text.slice(span.start, span.end);
-  const completion = await complete({
+  const fixed = await complete({
     messages: rewriteMessages({
       guide,
       passage: original,
@@ -123,16 +157,21 @@ export const rewriteSpan = async (
     temperature: 0.3,
     signal,
   });
-  const replacement = cleanedAnswer(completion.content);
+  const answer = await guidedAnswer(answerOf(fixed), dependencies);
+  const { replacement } = answer;
   const after = replacement === "" ? [] : await lint(replacement);
-  const wordsBefore = wordsIn(original);
-  return judged(span, original, {
-    replacement,
-    completion,
-    wordsBefore,
-    before,
-    after,
-  });
+  return judged(
+    span,
+    original,
+    {
+      replacement,
+      completion: completionOf(answer),
+      wordsBefore: wordsIn(original),
+      before,
+      after,
+    },
+    answer.guidelinesFailed,
+  );
 };
 
 export const rewritePassage = async (

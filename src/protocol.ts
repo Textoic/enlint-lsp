@@ -76,7 +76,10 @@ export type LintStats = {
   durationMs: number;
 };
 
-export type RewriteParams = RewriteArguments & { provider: ProviderSettings };
+export type RewriteParams = RewriteArguments & {
+  provider: ProviderSettings;
+  guidelines?: boolean;
+};
 
 export type RewriteResult = Rewrite & { range: Range };
 
@@ -84,6 +87,7 @@ export type RewriteAllArguments = { uri: string; scope?: Scope };
 
 export type RewriteAllParams = RewriteAllArguments & {
   provider: ProviderSettings;
+  guidelines?: boolean;
 };
 
 export type RewriteAllResult = { rewrites: RewriteResult[] };

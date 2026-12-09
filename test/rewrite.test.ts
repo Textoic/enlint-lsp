@@ -101,6 +101,43 @@ describe("rewritePassage", () => {
     assert.ok(systems[1].includes("# Style guidelines"));
   });
 
+  it("applies the style guidelines to the fix when asked, and lints the result", async () => {
+    const answers = [
+      {
+        content: "Fixed sentence. That says it all.",
+        truncated: false,
+        costUsd: 0.001,
+      },
+      {
+        content: '[{"from": 2, "text": "", "guideline": "Verdict closers"}]',
+        truncated: false,
+        costUsd: 0.002,
+      },
+    ];
+    const seen: string[] = [];
+    const scripted: Complete = ({ messages }) => {
+      seen.push(messages[1].content);
+      return Promise.resolve(answers[seen.length - 1]);
+    };
+    const linted: string[] = [];
+    const rewrite = await rewritePassage(
+      { text, start: 12, end: 15 },
+      {
+        complete: scripted,
+        lint: (passage) => {
+          linted.push(passage);
+          return lintBefore(passage);
+        },
+        guidelines: true,
+      },
+    );
+    assert.equal(seen.length, 2);
+    assert.match(seen[1], /1\. Fixed sentence\./u);
+    assert.equal(rewrite.replacement, "Fixed sentence.");
+    assert.equal(linted.at(-1), "Fixed sentence.");
+    assert.equal(rewrite.costUsd, 0.003);
+  });
+
   it("rejects a truncated answer", async () => {
     const rewrite = await rewritePassage(
       { text, start: 12, end: 15 },

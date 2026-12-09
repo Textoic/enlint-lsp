@@ -5,6 +5,16 @@ allowed to live. The linter rejects comments in source files, so everything a
 comment would have said belongs here. Newest entries at the top, dated, one
 finding each.
 
+## 2026-12-09, the server's rewrites take `guidelines`
+
+`enlint/rewrite` and `enlint/rewriteAll` accept `guidelines: true`. `rewriteSpan`
+then runs `guidelinesAfterFix` on the model's fix before it lints the result,
+so the verdict (more problems than before, cut off, out of proportion) judges
+the final text. A failed guideline call keeps the fix and sets
+`guidelinesFailed`. VS Code, the desktop app and the site now share one
+sequence: fix the listed problems with no guide, then apply `styleGuide` with
+the sentence method.
+
 ## 2026-12-09, issue rewrites carry no style guide; the guideline pass keeps the fix
 
 `rewriteSpan` and `rewritePassage` no longer default `guide` to `styleGuide`.

@@ -306,7 +306,7 @@ const abortedWith = (token: CancellationToken) => {
 const rewrite =
   (workspace: Workspace) =>
   async (
-    { uri, range, provider }: RewriteParams,
+    { uri, range, provider, guidelines }: RewriteParams,
     token: CancellationToken,
   ): Promise<RewriteResult> => {
     const document = workspace.documents.get(uri);
@@ -325,6 +325,7 @@ const rewrite =
         complete: workspace.completionFor(provider),
         lint: await workspace.lintFor(document),
         signal: abortedWith(token),
+        guidelines: guidelines === true,
       },
     );
     return { ...result, range: rangeOf(document, result.start, result.end) };
@@ -358,7 +359,7 @@ const concurrencyFor: Record<ProviderSettings["kind"], number> = {
 const rewriteAll =
   (workspace: Workspace, connection: Connection) =>
   async (
-    { uri, provider, scope }: RewriteAllParams,
+    { uri, provider, scope, guidelines }: RewriteAllParams,
     token: CancellationToken,
   ): Promise<RewriteAllResult> => {
     const document = workspace.documents.get(uri);
@@ -380,6 +381,7 @@ const rewriteAll =
       lint: await workspace.lintFor(document),
       signal: abortedWith(token),
       concurrency: concurrencyFor[provider.kind],
+      guidelines: guidelines === true,
       ...(scope == null ? {} : { scope }),
       onProgress: (progress) => {
         if (progress.done === 0) {
