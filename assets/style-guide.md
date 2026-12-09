@@ -12,8 +12,7 @@ A sentence denies one thing and the next asserts another: "It doesn't challenge 
 
 ## Straw men
 
-A reading the reader never held is quoted only to be called wrong: "You might think the fix is more servers. It isn't." Say what is true and drop the wrong reading: "More servers will not fix it."
-
+A reading the reader never held is quoted only to be called wrong: "You might think the fix is more servers. It isn't." Drop the wrong reading and keep the writer's own denial as a plain statement: "More servers will not fix it." Do not turn the next sentence into the main claim, and do not add a claim the passage does not make.
 ## Pointing at significance
 
 A sentence tells the reader which part matters instead of letting the content show it: "This is the part that matters.", "Crucially,", "Here is the key point." Cut the pointer and keep the point.
@@ -32,8 +31,7 @@ An abstract noun, a number or a document does what a person does: "The data tell
 
 ## Unnamed somebody
 
-"Somebody", "someone" or "people" stand in for an actor the writer avoids naming, often while criticizing: "Someone decided the old rules were fine." Name who did it when the passage says who: "The board decided the old rules were fine." When it does not, keep the sentence as it is. Never invent an actor, and never drop what was done.
-
+"Somebody", "someone" or "people" stand in for an actor the writer avoids naming, often while criticizing: "Someone decided the old rules were fine." When the passage names the actor elsewhere and makes clear they did it, name them: after "The board met on Monday.", "Someone voted to close the branch." becomes "The board voted to close the branch." When the passage does not say who did it, keep the sentence as it is. Never bring in an actor the passage does not name, and never drop what was done.
 ## Circular reasons
 
 A reason repeats the claim, so it only sounds like an argument: "You felt nothing because there was nothing there to feel." Say the claim once, or give a reason that adds something.
@@ -53,7 +51,3 @@ A feeling arrives as a weather image: "A wave of relief washed over her.", "Fear
 ## Trailing consequences
 
 A sentence ends on an "-ing" phrase that presents a consequence: "Automation cuts costs, enabling teams to scale." Give the consequence its own verb: "Automation cuts costs, so teams can scale."
-
-## Stacked hedges
-
-Two or more hedges soften one claim: "This may potentially suggest that the plan could work." Keep one hedge for each claim, the weakest one the writer meant, and cut the rest: "This suggests the plan could work." "Prices might possibly fall, which could perhaps help buyers" becomes "Prices might fall, which would help buyers."

@@ -11,12 +11,15 @@
         "guideline": "Trailing consequences",
         "quote": "The service came back at 2:40, giving customers their dashboards before the morning rush."
       },
-      { "guideline": "Verdict closers", "quote": "That's the whole story." }
+      {
+        "guideline": "Verdict closers",
+        "quote": "That's the whole story."
+      }
     ]
   },
   {
     "id": "council",
-    "text": "The council met on Tuesday to set next year's budget. The parks department asked for two new gardeners. Someone decided the library could lose its Sunday hours. The spreadsheet argues that the pool costs more than it earns. Members voted six to three for the final plan. The cuts may possibly suggest that the town could perhaps face a deficit by 2028. The next meeting is on March 4.",
+    "text": "The council met on Tuesday to set next year's budget. The parks department asked for two new gardeners. Someone decided the library could lose its Sunday hours. The spreadsheet argues that the pool costs more than it earns. Members voted six to three for the final plan. The cuts mean the town could face a deficit by 2028. The next meeting is on March 4.",
     "marks": [
       {
         "guideline": "Unnamed somebody",
@@ -25,10 +28,6 @@
       {
         "guideline": "Abstractions acting like people",
         "quote": "The spreadsheet argues that the pool costs more than it earns."
-      },
-      {
-        "guideline": "Stacked hedges",
-        "quote": "The cuts may possibly suggest that the town could perhaps face a deficit by 2028."
       }
     ]
   },
@@ -106,7 +105,7 @@
   },
   {
     "id": "startup",
-    "text": "The company raised four million dollars in May. Revenue doubled over the summer, mostly from two large clients. The numbers tell investors to stay calm. The founders hired eleven engineers in six months. Growth isn't the problem. Spending is. This might potentially indicate that the runway could last only a year. The board meets again in January.",
+    "text": "The company raised four million dollars in May. Revenue doubled over the summer, mostly from two large clients. The numbers tell investors to stay calm. The founders hired eleven engineers in six months. Growth isn't the problem. Spending is. The runway could last only a year. The board meets again in January.",
     "marks": [
       {
         "guideline": "Abstractions acting like people",
@@ -115,10 +114,6 @@
       {
         "guideline": "Deny, then assert",
         "quote": "Growth isn't the problem. Spending is."
-      },
-      {
-        "guideline": "Stacked hedges",
-        "quote": "This might potentially indicate that the runway could last only a year."
       }
     ]
   },
@@ -166,8 +161,14 @@
         "guideline": "Clipped runs",
         "quote": "Empty tracks. Cold wind. No one around."
       },
-      { "guideline": "Named feelings", "quote": "Dread settled over him." },
-      { "guideline": "Verdict closers", "quote": "Some nights are like that." }
+      {
+        "guideline": "Named feelings",
+        "quote": "Dread settled over him."
+      },
+      {
+        "guideline": "Verdict closers",
+        "quote": "Some nights are like that."
+      }
     ]
   },
   {
@@ -190,7 +191,7 @@
   },
   {
     "id": "bakery",
-    "text": "Ana opened her bakery on Mill Street in 2019. She bakes sourdough, rye and a few cakes on weekends. In 2022 she raised her prices by ten percent, losing a handful of regulars but keeping the shop open. What kept the shop alive was the wholesale deal with two cafes. The rent may perhaps rise again, which could possibly mean another increase. She opens at seven every day except Monday.",
+    "text": "Ana opened her bakery on Mill Street in 2019. She bakes sourdough, rye and a few cakes on weekends. In 2022 she raised her prices by ten percent, losing a handful of regulars but keeping the shop open. What kept the shop alive was the wholesale deal with two cafes. The rent may rise again, which would mean another increase. She opens at seven every day except Monday.",
     "marks": [
       {
         "guideline": "Trailing consequences",
@@ -199,10 +200,6 @@
       {
         "guideline": "Reveal frames",
         "quote": "What kept the shop alive was the wholesale deal with two cafes."
-      },
-      {
-        "guideline": "Stacked hedges",
-        "quote": "The rent may perhaps rise again, which could possibly mean another increase."
       }
     ]
   },

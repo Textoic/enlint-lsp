@@ -5,6 +5,24 @@ allowed to live. The linter rejects comments in source files, so everything a
 comment would have said belongs here. Newest entries at the top, dated, one
 finding each.
 
+## 2026-12-09, guide changes after the owner's decisions
+
+- Stacked hedges left the guide; enlint's `no-stacked-hedges` rule flags them
+  now. The eval's three stacked-hedge sentences were cut to one hedge each, so
+  they count as clean sentences.
+- Unnamed somebody: the model may name an actor the passage names elsewhere
+  when the passage makes clear they did it. An actor the passage never names
+  is still forbidden.
+- Straw men: drop the wrong reading, keep the writer's own denial as a plain
+  statement, and never promote the next sentence into the main claim.
+
+DeepSeek V4.1 Flash, two runs, judged by Claude Sonnet 5.5: 82% good fixes
+(64 of 78), 1 of 114 clean sentences changed, $0.0036 for the model, $0.09
+for the judge. The council case now passes. Still judged wrong: "Someone cut
+the third post" became "The hospital cut the third post" when the paragraph
+only says the hospital plans to restore it, and "That reading is wrong"
+became "Cycling does not prevent heart disease", a stronger claim.
+
 ## 2026-12-09, the server's rewrites take `guidelines`
 
 `enlint/rewrite` and `enlint/rewriteAll` accept `guidelines: true`. `rewriteSpan`
