@@ -65,8 +65,13 @@ const describe = (passage: string, problem: LintError, offset: number) => {
   return `- "${span}": ${problem.message}${offered}`;
 };
 
-const systemPrompt = (guide: string) =>
-  `You are an English style editor. You are given a passage, the style guide you edit by, and the problems a linter found in it. Fix every listed problem, and bring the surrounding sentence in line with the guide while you are there. Change as little as you can: every word the problems do not reach comes through untouched and in the same order. Keep the meaning, tense, register and the Markdown formatting. Return only the edited passage: no preamble, no notes, no quotation marks or code fences around it.
+const editingRules =
+  "Change as little as you can: every word the problems do not reach comes through untouched and in the same order. Keep the meaning, tense, register and the Markdown formatting. Return only the edited passage: no preamble, no notes, no quotation marks or code fences around it.";
+
+const systemPrompt = (guide?: string) =>
+  guide == null
+    ? `You are an English style editor. You are given a passage and the problems a style checker found in it. Fix every listed problem, following the advice that comes with it. ${editingRules}`
+    : `You are an English style editor. You are given a passage, the style guide you edit by, and the problems a linter found in it. Fix every listed problem, and bring the surrounding sentence in line with the guide while you are there. ${editingRules}
 
 The style guide:
 
@@ -78,7 +83,7 @@ const problemList = (passage: string, problems: LintError[], offset: number) =>
     : problems.map((problem) => describe(passage, problem, offset)).join("\n");
 
 export type RewritePrompt = {
-  guide: string;
+  guide?: string;
   passage: string;
   problems: LintError[];
   offset: number;

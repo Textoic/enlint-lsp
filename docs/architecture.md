@@ -5,7 +5,84 @@ allowed to live. The linter rejects comments in source files, so everything a
 comment would have said belongs here. Newest entries at the top, dated, one
 finding each.
 
+## 2026-12-09, issue rewrites carry no style guide; the guideline pass keeps the fix
+
+`rewriteSpan` and `rewritePassage` no longer default `guide` to `styleGuide`.
+A fix prompt now lists only the problems, so the VS Code rewrite command sends
+no guide after the next `npm update`. The desktop app passes
+`guide: styleGuide` itself (`packages/core/src/lint/rewrite.ts`), so it still
+glues the whole guide onto every fix until it moves to
+`fixThenApplyGuidelines`. That is left for the desktop work.
+
+`fixThenApplyGuidelines` returns the fix with `guidelinesFailed` when the
+guideline call throws, answers without a list, or is cut off, so a paid fix is
+never thrown away. It rethrows only on abort, or when there was no fix to keep.
+`costUsd` is left out when either call did not report one, so callers can
+charge their flat reserve instead of a partial sum.
+
+`applyEdits` used to run whitespace clean-up over the whole passage, which
+flattened nested lists, Markdown hard breaks and indented code even with no
+edits. It now touches only the replaced spans: a deleted sentence takes the
+spaces after it, or before it at a line end, or the blank lines before it at
+the end of the passage. Edits whose `to` comes before `from` are dropped.
+
 ## Log
+
+### 2026-12-09, which model applies the style guidelines best per dollar
+
+`eval/guidelines/run.ts` sends the 16 paragraphs of
+`eval/guidelines/paragraphs.json` to models on OpenRouter and scores each
+answer. The paragraphs carry 42 marked habits, three for each of the 14
+guidelines, and 54 sentences with no habit. Two paragraphs have none at all.
+`test/guidelines-fixture.test.ts` keeps that true offline: every quote is in
+its paragraph, every guideline name is a heading of the guide, every guideline
+has three marks, and enlint finds nothing in the paragraphs themselves.
+
+Three measures, two of them deterministic:
+
+- **habits changed**: the sentence holding a marked habit no longer appears
+  word for word. This only shows the model touched it.
+- **clean sentences changed**: the same test on unmarked sentences.
+- **good fixes**: with `--judge <model>`, a second model reads the guideline,
+  the original words and the edited paragraph, and answers whether the habit
+  is gone and whether the meaning survived. The judge reads the same guide, so
+  its standard moves when the guide changes.
+
+Results with the sentences method (numbered sentences in, a JSON list of
+replacements out), two runs each, Claude Sonnet 5.5 as judge:
+
+| model | habits changed | good fixes | clean changed | cost per 16 paragraphs |
+| --- | --- | --- | --- | --- |
+| DeepSeek V4.1 Flash | 96% | 69% | 0 of 108 | $0.0018 |
+| GPT-6 Luna | 81-88% | 60-67% | 0 | $0.0007-0.0016 |
+| Qwen4 35B-A3B | 82-94% | 47-49% | 0 | $0.0012 |
+| Gemini 2.5 Flash Lite | 82% | 40% | 0 | $0.0016 |
+| Claude Haiku 5.5 | 83% | 40% | 0 | $0.0034 |
+
+No model changed a clean sentence. The passage method (whole passage back)
+changed fewer habits for every model (55-83% against 81-98%), and with
+reasoning on DeepSeek rewrote 44 of 54 clean sentences, so the sentences
+method is the default.
+
+Reasoning must be off. With it on, DeepSeek spent the whole output budget
+thinking and returned no list in 6 of 16 calls; MiniMax M3.1 Flash and Claude
+Sonnet 5.5 refuse to run with it off. `CompletionRequest.reasoning` now sends
+OpenRouter `reasoning: { enabled: false }` or an effort. Ollama already sends
+`think: false`.
+
+"Habits changed" overstates the result by 20 to 40 points. The first judged
+run showed why: the guide told the model to show a named feeling, so it
+invented actions ("she wiped her eyes"); "say the fact plainly" dropped who
+made a claim. Rewording Named feelings, Abstractions, Unnamed somebody and
+Stacked hedges took DeepSeek's Named feelings from 1 to 6 good fixes of 6 and
+Abstractions from 1 to 4. The total stayed at 69%: other cells moved by two
+either way, which is the noise at six cases a cell. Open questions for the
+owner: whether "the council" counts as named when the paragraph opens with
+"The council met"; whether "suggest" counts as a hedge; and Straw men, where
+models sometimes reverse the claim ("That reading is wrong" became "Cycling
+prevents heart disease").
+
+The whole comparison, including the judge, cost about $1.00.
 
 ### 2026-12-06, serverInfo reports the package version
 

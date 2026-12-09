@@ -3,10 +3,13 @@ export type ChatMessage = {
   content: string;
 };
 
+export type ReasoningEffort = "none" | "low" | "medium" | "high";
+
 export type CompletionRequest = {
   messages: ChatMessage[];
   maxOutputTokens: number;
   temperature?: number;
+  reasoning?: ReasoningEffort;
   signal?: AbortSignal;
 };
 
@@ -40,10 +43,13 @@ export type Fetch = typeof fetch;
 export class ProviderError extends Error {
   readonly status: number;
 
-  constructor(message: string, status = 502) {
+  readonly upstreamStatus?: number;
+
+  constructor(message: string, status = 502, upstreamStatus?: number) {
     super(message);
     this.name = "ProviderError";
     this.status = status;
+    this.upstreamStatus = upstreamStatus;
   }
 }
 
@@ -71,6 +77,7 @@ const checked = async (url: string, response: Response) => {
     throw new ProviderError(
       `${hostOf(url)} answered ${response.status}: ${await response.text()}`,
       response.status === 401 ? 401 : 502,
+      response.status,
     );
   }
 
@@ -148,6 +155,16 @@ type OpenRouterAnswer = {
   error?: { message?: string };
 };
 
+const reasoningFor = (effort?: ReasoningEffort) => {
+  if (effort == null) {
+    return {};
+  }
+
+  return {
+    reasoning: effort === "none" ? { enabled: false } : { effort },
+  };
+};
+
 const openRouterHeaders = (apiKey: string) => ({
   authorization: `Bearer ${apiKey}`,
   "HTTP-Referer": "https://textoic.com",
@@ -189,6 +206,7 @@ const openRouterCompletion =
           max_tokens: request.maxOutputTokens,
           temperature: request.temperature ?? 0.3,
           usage: { include: true },
+          ...reasoningFor(request.reasoning),
         },
       })) as OpenRouterAnswer,
     );

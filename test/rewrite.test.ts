@@ -84,6 +84,23 @@ describe("rewritePassage", () => {
     assert.equal(rewrite.reason, "the model returned nothing");
   });
 
+  it("fixes only the listed problems unless a guide is given", async () => {
+    const systems: string[] = [];
+    const recording: Complete = ({ messages }) => {
+      systems.push(messages[0].content);
+      return Promise.resolve({ content: "Fixed sentence.", truncated: false });
+    };
+    const request = { text, start: 12, end: 15 };
+    await rewritePassage(request, { complete: recording, lint: lintBefore });
+    await rewritePassage(request, {
+      complete: recording,
+      lint: lintBefore,
+      guide: styleGuide,
+    });
+    assert.ok(!systems[0].includes("# Style guidelines"));
+    assert.ok(systems[1].includes("# Style guidelines"));
+  });
+
   it("rejects a truncated answer", async () => {
     const rewrite = await rewritePassage(
       { text, start: 12, end: 15 },
@@ -133,6 +150,26 @@ describe("providers", () => {
       (calls[0].init.headers as Record<string, string>).authorization,
       "Bearer sk",
     );
+  });
+
+  it("turns OpenRouter reasoning off or sets its effort only when asked", async () => {
+    const bodies: Record<string, unknown>[] = [];
+    const fakeFetch = (_url: string, init?: RequestInit) => {
+      bodies.push(JSON.parse(init?.body as string) as Record<string, unknown>);
+      return Promise.resolve(
+        Response.json({ choices: [{ message: { content: "Done." } }] }),
+      );
+    };
+    const complete = completionFor(
+      { kind: "openrouter", model: "m", apiKey: "sk" },
+      fakeFetch as typeof fetch,
+    );
+    await complete({ messages: [], maxOutputTokens: 10 });
+    await complete({ messages: [], maxOutputTokens: 10, reasoning: "none" });
+    await complete({ messages: [], maxOutputTokens: 10, reasoning: "low" });
+    assert.equal(bodies[0].reasoning, undefined);
+    assert.deepEqual(bodies[1].reasoning, { enabled: false });
+    assert.deepEqual(bodies[2].reasoning, { effort: "low" });
   });
 
   it("refuses OpenRouter without a key", () => {

@@ -11,6 +11,8 @@ import { styleGuide } from "./style-guide.js";
 
 export * from "./chunks.js";
 export * from "./document.js";
+export * from "./fix-then-guide.js";
+export * from "./guidelines.js";
 export * from "./prompt.js";
 export * from "./providers.js";
 export { styleGuide };
@@ -107,7 +109,7 @@ export const rewriteSpan = async (
   text: string,
   span: Span,
   before: LintError[],
-  { complete, lint, guide = styleGuide, signal }: RewriteDependencies,
+  { complete, lint, guide, signal }: RewriteDependencies,
 ): Promise<Rewrite> => {
   const original = text.slice(span.start, span.end);
   const completion = await complete({

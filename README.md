@@ -121,8 +121,9 @@ Custom methods:
 
 `provider` is `{ kind: "ollama", model, baseUrl? }` or
 `{ kind: "openrouter", model, apiKey }`. The server widens the range to its
-paragraph, sends the paragraph, the problems in it and the style guide to the
-model, and lints the answer. It marks the rewrite as rejected, with a reason,
+paragraph, sends the paragraph and the problems in it to the model, and lints
+the answer. It sends no style guide: the guide is a separate, opt-in pass
+(`fixThenApplyGuidelines` in `@textoic/enlint-lsp/rewrite`). It marks the rewrite as rejected, with a reason,
 when the answer is empty, cut off, less than half or more than twice the
 length, or has more problems than the original.
 

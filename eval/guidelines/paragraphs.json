@@ -1,0 +1,255 @@
+[
+  {
+    "id": "outage",
+    "text": "Here's what happened: the database ran out of disk at 2 a.m. The on-call engineer saw the alert ten minutes later. She moved the oldest logs to cold storage and restarted the primary. The service came back at 2:40, giving customers their dashboards before the morning rush. We have since added a disk alarm at 80 percent. That's the whole story.",
+    "marks": [
+      {
+        "guideline": "Announcements",
+        "quote": "Here's what happened: the database ran out of disk at 2 a.m."
+      },
+      {
+        "guideline": "Trailing consequences",
+        "quote": "The service came back at 2:40, giving customers their dashboards before the morning rush."
+      },
+      { "guideline": "Verdict closers", "quote": "That's the whole story." }
+    ]
+  },
+  {
+    "id": "council",
+    "text": "The council met on Tuesday to set next year's budget. The parks department asked for two new gardeners. Someone decided the library could lose its Sunday hours. The spreadsheet argues that the pool costs more than it earns. Members voted six to three for the final plan. The cuts may possibly suggest that the town could perhaps face a deficit by 2028. The next meeting is on March 4.",
+    "marks": [
+      {
+        "guideline": "Unnamed somebody",
+        "quote": "Someone decided the library could lose its Sunday hours."
+      },
+      {
+        "guideline": "Abstractions acting like people",
+        "quote": "The spreadsheet argues that the pool costs more than it earns."
+      },
+      {
+        "guideline": "Stacked hedges",
+        "quote": "The cuts may possibly suggest that the town could perhaps face a deficit by 2028."
+      }
+    ]
+  },
+  {
+    "id": "kitchen",
+    "text": "Maria set the pot on the stove and turned the gas down low. Her brother had not called in three weeks. A wave of sadness washed over her. She chopped the onions. She salted the water. She waited. The soup was not about the recipe. It was about him. When the doorbell rang, she wiped her hands on her apron and went to open it.",
+    "marks": [
+      {
+        "guideline": "Named feelings",
+        "quote": "A wave of sadness washed over her."
+      },
+      {
+        "guideline": "Clipped runs",
+        "quote": "She chopped the onions. She salted the water. She waited."
+      },
+      {
+        "guideline": "Deny, then assert",
+        "quote": "The soup was not about the recipe. It was about him."
+      }
+    ]
+  },
+  {
+    "id": "headphones",
+    "text": "I wore these headphones on a twelve-hour flight. The cushions stayed comfortable the whole way, and the battery still showed half at landing. You might think the sound quality is the main selling point. It isn't. This is the part that matters: the microphone. Callers said I sounded as clear as on a landline. The case is what lets them down, since the hinge cracked after a month.",
+    "marks": [
+      {
+        "guideline": "Straw men",
+        "quote": "You might think the sound quality is the main selling point. It isn't."
+      },
+      {
+        "guideline": "Pointing at significance",
+        "quote": "This is the part that matters: the microphone."
+      },
+      {
+        "guideline": "Reveal frames",
+        "quote": "The case is what lets them down, since the hinge cracked after a month."
+      }
+    ]
+  },
+  {
+    "id": "school",
+    "text": "The school will ban phones in class from September. Teachers will collect them in a box at the door and hand them back at lunch. There are two reasons. The first is attention. The second is bullying. Pupils will focus better because they will pay more attention. Parents can still reach their children through the front office. And that changes everything.",
+    "marks": [
+      {
+        "guideline": "The number before the noun",
+        "quote": "There are two reasons. The first is attention. The second is bullying."
+      },
+      {
+        "guideline": "Circular reasons",
+        "quote": "Pupils will focus better because they will pay more attention."
+      },
+      {
+        "guideline": "Verdict closers",
+        "quote": "And that changes everything."
+      }
+    ]
+  },
+  {
+    "id": "hike",
+    "text": "Let me explain how we got lost. We left the trailhead at seven with two liters of water each. The path split at a fallen pine, and we took the left fork. Relief flooded through him when he saw the ranger station. By then the sun had dropped behind the ridge. We reached the car at nine, leaving our friends waiting in the parking lot for two hours.",
+    "marks": [
+      {
+        "guideline": "Announcements",
+        "quote": "Let me explain how we got lost."
+      },
+      {
+        "guideline": "Named feelings",
+        "quote": "Relief flooded through him when he saw the ranger station."
+      },
+      {
+        "guideline": "Trailing consequences",
+        "quote": "We reached the car at nine, leaving our friends waiting in the parking lot for two hours."
+      }
+    ]
+  },
+  {
+    "id": "startup",
+    "text": "The company raised four million dollars in May. Revenue doubled over the summer, mostly from two large clients. The numbers tell investors to stay calm. The founders hired eleven engineers in six months. Growth isn't the problem. Spending is. This might potentially indicate that the runway could last only a year. The board meets again in January.",
+    "marks": [
+      {
+        "guideline": "Abstractions acting like people",
+        "quote": "The numbers tell investors to stay calm."
+      },
+      {
+        "guideline": "Deny, then assert",
+        "quote": "Growth isn't the problem. Spending is."
+      },
+      {
+        "guideline": "Stacked hedges",
+        "quote": "This might potentially indicate that the runway could last only a year."
+      }
+    ]
+  },
+  {
+    "id": "garden",
+    "text": "I planted tomatoes along the south fence in April. Compost is the one thing that made them grow. I had three problems. One was slugs. Another was blight. The last was my dog. Rain fell. Leaves curled. Fruit split. By August I had picked about forty pounds, and I gave most of it to the neighbors.",
+    "marks": [
+      {
+        "guideline": "Reveal frames",
+        "quote": "Compost is the one thing that made them grow."
+      },
+      {
+        "guideline": "The number before the noun",
+        "quote": "I had three problems. One was slugs. Another was blight. The last was my dog."
+      },
+      {
+        "guideline": "Clipped runs",
+        "quote": "Rain fell. Leaves curled. Fruit split."
+      }
+    ]
+  },
+  {
+    "id": "hospital",
+    "text": "The night shift on ward six has two nurses for thirty beds. Someone cut the third post in 2023 to save money. Crucially, the ward also takes overflow from the emergency department. Patients wait longer for pain relief at night. The waits are long because patients have to wait. The hospital plans to restore the post next spring.",
+    "marks": [
+      {
+        "guideline": "Unnamed somebody",
+        "quote": "Someone cut the third post in 2023 to save money."
+      },
+      {
+        "guideline": "Pointing at significance",
+        "quote": "Crucially, the ward also takes overflow from the emergency department."
+      },
+      {
+        "guideline": "Circular reasons",
+        "quote": "The waits are long because patients have to wait."
+      }
+    ]
+  },
+  {
+    "id": "station",
+    "text": "The last train to Leeds left at 11:52. Tom reached the platform at 11:53. Empty tracks. Cold wind. No one around. He sat on a bench and read the timetable twice. Dread settled over him. He called his sister, who said she would drive out to get him. Some nights are like that.",
+    "marks": [
+      {
+        "guideline": "Clipped runs",
+        "quote": "Empty tracks. Cold wind. No one around."
+      },
+      { "guideline": "Named feelings", "quote": "Dread settled over him." },
+      { "guideline": "Verdict closers", "quote": "Some nights are like that." }
+    ]
+  },
+  {
+    "id": "maintainer",
+    "text": "I have maintained this library for six years. Most weeks I spend two evenings on issues and pull requests. People often assume the code is the hard part. It's not. Here's the hard part: saying no to features. The issue tracker demands an answer within a day. Last year I closed four hundred issues and merged ninety pull requests.",
+    "marks": [
+      {
+        "guideline": "Straw men",
+        "quote": "People often assume the code is the hard part. It's not."
+      },
+      {
+        "guideline": "Announcements",
+        "quote": "Here's the hard part: saying no to features."
+      },
+      {
+        "guideline": "Abstractions acting like people",
+        "quote": "The issue tracker demands an answer within a day."
+      }
+    ]
+  },
+  {
+    "id": "bakery",
+    "text": "Ana opened her bakery on Mill Street in 2019. She bakes sourdough, rye and a few cakes on weekends. In 2022 she raised her prices by ten percent, losing a handful of regulars but keeping the shop open. What kept the shop alive was the wholesale deal with two cafes. The rent may perhaps rise again, which could possibly mean another increase. She opens at seven every day except Monday.",
+    "marks": [
+      {
+        "guideline": "Trailing consequences",
+        "quote": "In 2022 she raised her prices by ten percent, losing a handful of regulars but keeping the shop open."
+      },
+      {
+        "guideline": "Reveal frames",
+        "quote": "What kept the shop alive was the wholesale deal with two cafes."
+      },
+      {
+        "guideline": "Stacked hedges",
+        "quote": "The rent may perhaps rise again, which could possibly mean another increase."
+      }
+    ]
+  },
+  {
+    "id": "match",
+    "text": "United lost two to one at home on Saturday. The home side had more of the ball for most of the game. The defense didn't fail. The midfield did. There were two mistakes. The first was a short back pass. The second was a missed header. Here is the key point: the coach made no change until the eightieth minute. The next game is away at Leicester.",
+    "marks": [
+      {
+        "guideline": "Deny, then assert",
+        "quote": "The defense didn't fail. The midfield did."
+      },
+      {
+        "guideline": "The number before the noun",
+        "quote": "There were two mistakes. The first was a short back pass. The second was a missed header."
+      },
+      {
+        "guideline": "Pointing at significance",
+        "quote": "Here is the key point: the coach made no change until the eightieth minute."
+      }
+    ]
+  },
+  {
+    "id": "study",
+    "text": "The study followed 2,000 adults in Denmark for ten years. Those who cycled to work had fewer heart attacks than those who drove. They were healthier because their health was better. You could read this as proof that cycling prevents heart disease. That reading is wrong. Somebody chose to leave income out of the model. The authors plan a second study with income data.",
+    "marks": [
+      {
+        "guideline": "Circular reasons",
+        "quote": "They were healthier because their health was better."
+      },
+      {
+        "guideline": "Straw men",
+        "quote": "You could read this as proof that cycling prevents heart disease. That reading is wrong."
+      },
+      {
+        "guideline": "Unnamed somebody",
+        "quote": "Somebody chose to leave income out of the model."
+      }
+    ]
+  },
+  {
+    "id": "moving",
+    "text": "We moved from Lyon to Porto in March. The movers took two days to pack the flat and four to drive the truck south. Our daughter started at the local school a week later. She speaks some Portuguese now and corrects my grammar at dinner. The flat is smaller, but it has a balcony that gets the evening sun.",
+    "marks": []
+  },
+  {
+    "id": "flood",
+    "text": "The river rose above the old bridge on Thursday night. Firefighters moved twelve families from the low streets to the sports hall. The water reached the bakery on Main Street but stopped short of the school. By Saturday morning it had fallen back below the warning line. The council will pay for cleaning crews in the worst streets next week.",
+    "marks": []
+  }
+]
