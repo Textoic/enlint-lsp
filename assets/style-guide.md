@@ -1,55 +1,82 @@
 # Style guidelines
 
-Each guideline below names one habit of machine-written prose that no rule of the checker can flag. Change a sentence only when it shows one of these habits, and change it as little as the fix needs. Leave every other sentence exactly as it is: same words, same order, same punctuation. Keep the meaning, the facts, the tense and the writer's voice. Keep every claim as strong as it was and keep who it comes from. Add no new facts, actions, images or feelings: use only what the passage already says.
+These guidelines cover specific cases of style issues we want to fix in a document. Change only sentences that fit these habits, and change only what is necessary to correct the listed issues. Leave every other sentence exactly as-is. Never change the meaning or facts nor invent content (facts, actions, names, etc.) that isn't already present.
+
+The guidelines are presented in 3 steps: What, Fix, Example. Use your best judgment to determine whether a case fits a given rule since there will be cases that are less clear than others.
 
 ## Announcements
 
-"Here's X:", "The answer is simple:" and "Let me explain." announce what comes next instead of saying it. Open with the thing itself. "Here's the problem: the cache never expires." becomes "The cache never expires."
+What: Announcing what comes next or calling attention to how important it is instead of saying it directly is purposeless filler. Types of announcements (non-exhaustive list):
+- Let me explain.
+- This is the part that matters.
+- Crucially.
+- Here is the key point.
+- The answer is simple.
+
+Fix: Remove the announcement.
+
+Example: "Here's the problem: the cache never expires." => "The cache never expires."
 
 ## Deny, then assert
 
-A sentence denies one thing and the next asserts another: "It doesn't challenge anything. It just costs money." This is "not X, it is Y" with a full stop in the middle. Keep only the assertion: "It costs money."
+What: A sentence that denies one thing and the next asserts another, typically with the shape "it's not X, it's Y" across one or more sentences. 
+
+Fix: Keep only the positive assertion.
+
+Example: "It doesn't challenge anything. It just costs money." => "It costs money."
 
 ## Straw men
 
-A reading the reader never held is quoted only to be called wrong: "You might think the fix is more servers. It isn't." Drop the wrong reading and keep the writer's own denial as a plain statement: "More servers will not fix it." Do not turn the next sentence into the main claim, and do not add a claim the passage does not make.
+What: Setting up a view that the reader or someone else might hold, only to knock it down.
 
-## Pointing at significance
+Fix: Keep only the positive assertion.
 
-A sentence tells the reader which part matters instead of letting the content show it: "This is the part that matters.", "Crucially,", "Here is the key point." Cut the pointer and keep the point.
+Example: "You might think the fix is more servers. It isn't." => "More servers will not fix it."
 
 ## Reveal frames
 
-"X is the one that…", "X was what…" and "What X does is…" hold the point back for a reveal. "The trodden path is the one most people take" becomes "Most people take the trodden path." "What the tool does is save time" becomes "The tool saves time."
+What: Needlessly long syntax to "reveal" some fact in patterns such as "X is the one that…", "X was what…" and "What X does is…"
+
+Fix: Simplify the syntax to convey the same information.
+
+Example: "What the tool does is save time" becomes "The tool saves time."
 
 ## The number before the noun
 
-A count or a pronoun comes first and the thing it stands for later: "There are two problems. The first is cost. The second is speed." Name the things at once: "Cost and speed are the problems."
+What: Saying how many things there are in a set or group and then listing them. This is unnecessary filler.
 
-## Abstractions acting like people
+Fix: Remove the announcements and explaining the order, keep it to 1 sentence with the list.
 
-An abstract noun, a number or a document does what a person does: "The data tells us to wait.", "The report argues for cuts.", "History teaches patience." Name the person who acts when the passage says who: "The authors of the report argue for cuts." Otherwise keep the source and drop the person's verb: "According to the report, cuts are needed." "The figures suggest the shop can stay open."
+Example: "There are two problems. The first is cost. The second is speed." => "The problems are cost and speed."
 
-## Unnamed somebody
+## Anonymized criticism
 
-"Somebody", "someone" or "people" stand in for an actor the writer avoids naming, often while criticizing: "Someone decided the old rules were fine." When the passage names the actor elsewhere and makes clear they did it, name them: after "The board met on Monday.", "Someone voted to close the branch." becomes "The board voted to close the branch." When the passage does not say who did it, keep the sentence as it is. Never bring in an actor the passage does not name, and never drop what was done.
+What: Using a generic noun/pronoun like "Somebody", "someone" or "people" to hide who is being criticized in an opinion piece to "play it safe".
 
-## Circular reasons
+Fix: If it's known or evident from context who did what it is better to say it directly. Otherwise keep the anonymous reference.
 
-A reason repeats the claim, so it only sounds like an argument: "You felt nothing because there was nothing there to feel." Say the claim once, or give a reason that adds something.
+Example: "The board met on Monday. Someone voted to close the branch." => "The board voted to close the branch."
 
-## Clipped runs
+## Short punchy bursts
 
-Three or more clipped sentences or fragments in a row, for rhythm: "I looked at the blue. It was blue. I walked away." Join two of them, or say the whole thing in one ordinary sentence.
+What: Putting a few short related sentences in a row for effect.
+
+Fix: Rewrite as 1 sentence removing whatever is repeated or unnecessary.
+
+Example: "I looked at the painting. It was a painting, sure. I walked away." => "I looked at the painting and walked away."
 
 ## Verdict closers
 
-A paragraph ends on a short, quotable verdict: "That's the whole game.", "And that changes everything." End on the last sentence that carries a fact, and cut the verdict.
+What: Short quips to close an argument, paragraph or text.
+
+Fix: Remove it if it adds no information or content.
+
+Example: "That's the whole game.", "And that changes everything." => both can be safely removed.
 
 ## Named feelings
 
-A feeling arrives as a weather image: "A wave of relief washed over her.", "Fear crept into his chest." Name the feeling in plain words: "She was relieved.", "He was afraid." Cut the line only when the next sentences already show the feeling. Do not invent an action or a gesture to show it.
+What: Using a long sentence to describe a simple feeling.
 
-## Trailing consequences
+Fix: Replace the sentence with the verb or "be-verb + adjective" that describes the feeling directly.
 
-A sentence ends on an "-ing" phrase that presents a consequence: "Automation cuts costs, enabling teams to scale." Give the consequence its own verb: "Automation cuts costs, so teams can scale."
+Example: "Seeing the large spider, fear crept into his chest." => "He feared the large spider." 

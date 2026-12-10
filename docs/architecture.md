@@ -5,6 +5,22 @@ allowed to live. The linter rejects comments in source files, so everything a
 comment would have said belongs here. Newest entries at the top, dated, one
 finding each.
 
+## 2026-12-10, eval paragraphs from real model output
+
+The owner judged the hand-written eval paragraphs too easy: any model scored
+high on them. `eval/guidelines/paragraphs.json` now holds 24 paragraphs that
+models released since August 2026 wrote themselves (21 with habits, 3 with
+none). Each guideline is marked 3 to 6 times, and `SOURCES.md` lists where each
+paragraph came from and the few words changed to clear enlint issues. The
+scorer works sentence by sentence, so a mark quotes every sentence of its
+habit, the setup and the knock-down alike.
+
+The owner rebuilt the guide the same day, then removed "Abstractions acting like
+people" (ordinary academic subjects like "The study examines" fit it) and
+"Circular reasons" (2 real cases in about 670 recent-model texts). The owner
+ruled that the rebuttal frame "Defenders will say X. But …" is a straw man.
+Results from before this date used the old paragraphs and do not compare.
+
 ## 2026-12-09, guide changes after the owner's decisions
 
 - Stacked hedges left the guide; enlint's `no-stacked-hedges` rule flags them

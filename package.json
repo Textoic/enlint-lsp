@@ -1,6 +1,6 @@
 {
   "name": "@textoic/enlint-lsp",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "The enlint language server: incremental prose linting, quick fixes, ignorable cases and verified AI rewrites for any LSP client.",
   "keywords": [
     "lsp",

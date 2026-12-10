@@ -1,252 +1,283 @@
 [
   {
-    "id": "outage",
-    "text": "Here's what happened: the database ran out of disk at 2 a.m. The on-call engineer saw the alert ten minutes later. She moved the oldest logs to cold storage and restarted the primary. The service came back at 2:40, giving customers their dashboards before the morning rush. We have since added a disk alarm at 80 percent. That's the whole story.",
-    "marks": [
-      {
-        "guideline": "Announcements",
-        "quote": "Here's what happened: the database ran out of disk at 2 a.m."
-      },
-      {
-        "guideline": "Trailing consequences",
-        "quote": "The service came back at 2:40, giving customers their dashboards before the morning rush."
-      },
-      {
-        "guideline": "Verdict closers",
-        "quote": "That's the whole story."
-      }
-    ]
-  },
-  {
-    "id": "council",
-    "text": "The council met on Tuesday to set next year's budget. The parks department asked for two new gardeners. Someone decided the library could lose its Sunday hours. The spreadsheet argues that the pool costs more than it earns. Members voted six to three for the final plan. The cuts mean the town could face a deficit by 2028. The next meeting is on March 4.",
-    "marks": [
-      {
-        "guideline": "Unnamed somebody",
-        "quote": "Someone decided the library could lose its Sunday hours."
-      },
-      {
-        "guideline": "Abstractions acting like people",
-        "quote": "The spreadsheet argues that the pool costs more than it earns."
-      }
-    ]
-  },
-  {
-    "id": "kitchen",
-    "text": "Maria set the pot on the stove and turned the gas down low. Her brother had not called in three weeks. A wave of sadness washed over her. She chopped the onions. She salted the water. She waited. The soup was not about the recipe. It was about him. When the doorbell rang, she wiped her hands on her apron and went to open it.",
-    "marks": [
-      {
-        "guideline": "Named feelings",
-        "quote": "A wave of sadness washed over her."
-      },
-      {
-        "guideline": "Clipped runs",
-        "quote": "She chopped the onions. She salted the water. She waited."
-      },
-      {
-        "guideline": "Deny, then assert",
-        "quote": "The soup was not about the recipe. It was about him."
-      }
-    ]
-  },
-  {
-    "id": "headphones",
-    "text": "I wore these headphones on a twelve-hour flight. The cushions stayed comfortable the whole way, and the battery still showed half at landing. You might think the sound quality is the main selling point. It isn't. This is the part that matters: the microphone. Callers said I sounded as clear as on a landline. The case is what lets them down, since the hinge cracked after a month.",
+    "id": "writing-is-removal",
+    "text": "Everyone thinks the hardest part of writing is putting words on the page. It isn't. The hardest part is taking them off.",
     "marks": [
       {
         "guideline": "Straw men",
-        "quote": "You might think the sound quality is the main selling point. It isn't."
-      },
-      {
-        "guideline": "Pointing at significance",
-        "quote": "This is the part that matters: the microphone."
-      },
-      {
-        "guideline": "Reveal frames",
-        "quote": "The case is what lets them down, since the hinge cracked after a month."
+        "quote": "Everyone thinks the hardest part of writing is putting words on the page. It isn't."
       }
     ]
   },
   {
-    "id": "school",
-    "text": "The school will ban phones in class from September. Teachers will collect them in a box at the door and hand them back at lunch. There are two reasons. The first is attention. The second is bullying. Pupils will focus better because they will pay more attention. Parents can still reach their children through the front office. And that changes everything.",
+    "id": "natural-length",
+    "text": "Every story has a natural length, the span of pages or minutes it needs to say what it has to say. When a work exceeds that length, the excess has to come from somewhere, and it usually arrives as filler: the subplot that goes nowhere, the flashback that repeats what we already know, the romance grafted onto a thriller because someone decided audiences, often imagined as women, would not watch without one. Filler is rarely an accident. It is the visible residue of a writer who either could not fill the required space with substance or did not recognize the difference.",
     "marks": [
       {
-        "guideline": "The number before the noun",
-        "quote": "There are two reasons. The first is attention. The second is bullying."
-      },
-      {
-        "guideline": "Circular reasons",
-        "quote": "Pupils will focus better because they will pay more attention."
-      },
-      {
-        "guideline": "Verdict closers",
-        "quote": "And that changes everything."
-      }
-    ]
-  },
-  {
-    "id": "hike",
-    "text": "Let me explain how we got lost. We left the trailhead at seven with two liters of water each. The path split at a fallen pine, and we took the left fork. Relief flooded through him when he saw the ranger station. By then the sun had dropped behind the ridge. We reached the car at nine, leaving our friends waiting in the parking lot for two hours.",
-    "marks": [
-      {
-        "guideline": "Announcements",
-        "quote": "Let me explain how we got lost."
-      },
-      {
-        "guideline": "Named feelings",
-        "quote": "Relief flooded through him when he saw the ranger station."
-      },
-      {
-        "guideline": "Trailing consequences",
-        "quote": "We reached the car at nine, leaving our friends waiting in the parking lot for two hours."
-      }
-    ]
-  },
-  {
-    "id": "startup",
-    "text": "The company raised four million dollars in May. Revenue doubled over the summer, mostly from two large clients. The numbers tell investors to stay calm. The founders hired eleven engineers in six months. Growth isn't the problem. Spending is. The runway could last only a year. The board meets again in January.",
-    "marks": [
-      {
-        "guideline": "Abstractions acting like people",
-        "quote": "The numbers tell investors to stay calm."
+        "guideline": "Anonymized criticism",
+        "quote": "the romance grafted onto a thriller because someone decided audiences, often imagined as women, would not watch without one."
       },
       {
         "guideline": "Deny, then assert",
-        "quote": "Growth isn't the problem. Spending is."
+        "quote": "Filler is rarely an accident. It is the visible residue of a writer who either could not fill the required space with substance or did not recognize the difference."
       }
     ]
   },
   {
-    "id": "garden",
-    "text": "I planted tomatoes along the south fence in April. Compost is the one thing that made them grow. I had three problems. One was slugs. Another was blight. The last was my dog. Rain fell. Leaves curled. Fruit split. By August I had picked about forty pounds, and I gave most of it to the neighbors.",
+    "id": "costume",
+    "text": "The mechanism is simple. A young writer reads a celebrated novel dense with tangled syntax and vague abstraction. She assumes the difficulty must be meaningful, so she imitates it. Her own work gets praised for being \"ambitious\" or \"lyrical,\" and the cycle continues. Nobody stops to ask whether the sentences actually say anything. Style becomes a costume worn to signal seriousness rather than a tool for conveying thought.",
     "marks": [
       {
-        "guideline": "Reveal frames",
-        "quote": "Compost is the one thing that made them grow."
+        "guideline": "Announcements",
+        "quote": "The mechanism is simple."
       },
       {
-        "guideline": "The number before the noun",
-        "quote": "I had three problems. One was slugs. Another was blight. The last was my dog."
-      },
-      {
-        "guideline": "Clipped runs",
-        "quote": "Rain fell. Leaves curled. Fruit split."
+        "guideline": "Anonymized criticism",
+        "quote": "Nobody stops to ask whether the sentences actually say anything."
       }
     ]
   },
   {
-    "id": "hospital",
-    "text": "The night shift on ward six has two nurses for thirty beds. Someone cut the third post in 2023 to save money. Crucially, the ward also takes overflow from the emergency department. Patients wait longer for pain relief at night. The waits are long because patients have to wait. The hospital plans to restore the post next spring.",
+    "id": "heist-romance",
+    "text": "A heist film or war drama has a clear engine: the job, the mission, the survival of the unit. Yet many scripts pause that engine so two characters can exchange longing glances, often because someone assumed women in the audience would otherwise lose interest. The assumption is condescending, but the deeper failure is craft.",
     "marks": [
       {
-        "guideline": "Unnamed somebody",
-        "quote": "Someone cut the third post in 2023 to save money."
-      },
-      {
-        "guideline": "Pointing at significance",
-        "quote": "Crucially, the ward also takes overflow from the emergency department."
-      },
-      {
-        "guideline": "Circular reasons",
-        "quote": "The waits are long because patients have to wait."
+        "guideline": "Anonymized criticism",
+        "quote": "often because someone assumed women in the audience would otherwise lose interest."
       }
     ]
   },
   {
-    "id": "station",
-    "text": "The last train to Leeds left at 11:52. Tom reached the platform at 11:53. Empty tracks. Cold wind. No one around. He sat on a bench and read the timetable twice. Dread settled over him. He called his sister, who said she would drive out to get him. Some nights are like that.",
+    "id": "resolution",
+    "text": "Resolution, she found, was a warmth that had nothing to do with temperature. She left the whale, swam for days through a soup of plankton and regret, and reached a new shore. It was a simple place: rock, scrub, and sky. She walked inland for three days until she found the tribe.",
     "marks": [
-      {
-        "guideline": "Clipped runs",
-        "quote": "Empty tracks. Cold wind. No one around."
-      },
       {
         "guideline": "Named feelings",
-        "quote": "Dread settled over him."
+        "quote": "Resolution, she found, was a warmth that had nothing to do with temperature."
+      }
+    ]
+  },
+  {
+    "id": "floating-kingdom",
+    "text": "Panic seized her. She imagined the sailors pulling her from the water, the interrogators, the inevitable agony of being made a political example. She would not allow it. She climbed onto the ribcage, grabbing a jagged splinter of bone, ready to defend her floating kingdom to the last.",
+    "marks": [
+      {
+        "guideline": "Named feelings",
+        "quote": "Panic seized her."
+      }
+    ]
+  },
+  {
+    "id": "jawbone",
+    "text": "But there were survivors. She could see them now, dark figures staggering across the ice, their movements loose and strange. A fear came into her, sharp and immediate: they would take her. They would blame her. They would drag her back to some port and hang her, or worse, they would keep her and make her suffer for a long, slow time. She looked around for a weapon. Anything. A splinter of bone, a shard of ice. She found a length of broken jawbone, jagged and heavy, and she held it in both hands, and she waited.",
+    "marks": [
+      {
+        "guideline": "Named feelings",
+        "quote": "A fear came into her, sharp and immediate: they would take her."
+      },
+      {
+        "guideline": "Short punchy bursts",
+        "quote": "They would blame her."
+      },
+      {
+        "guideline": "Short punchy bursts",
+        "quote": "She looked around for a weapon. Anything. A splinter of bone, a shard of ice."
+      }
+    ]
+  },
+  {
+    "id": "skimming",
+    "text": "Defenders of bloat say audiences can simply skim, fast-forward, or stop watching. That argument concedes the point. If a work expects us to tolerate material that does not matter, it has failed in its basic duty to respect our attention.",
+    "marks": [
+      {
+        "guideline": "Straw men",
+        "quote": "Defenders of bloat say audiences can simply skim, fast-forward, or stop watching. That argument concedes the point."
+      }
+    ]
+  },
+  {
+    "id": "least-insane",
+    "text": "The reader will perhaps object that luring an army into your own village is an insane plan. The reader has perhaps never commanded a tribe of two hundred against three thousand. Among the available insanities, it was the least insane.",
+    "marks": [
+      {
+        "guideline": "Straw men",
+        "quote": "The reader will perhaps object that luring an army into your own village is an insane plan. The reader has perhaps never commanded a tribe of two hundred against three thousand."
       },
       {
         "guideline": "Verdict closers",
-        "quote": "Some nights are like that."
+        "quote": "Among the available insanities, it was the least insane."
       }
     ]
   },
   {
-    "id": "maintainer",
-    "text": "I have maintained this library for six years. Most weeks I spend two evenings on issues and pull requests. People often assume the code is the hard part. It's not. Here's the hard part: saying no to features. The issue tracker demands an answer within a day. Last year I closed four hundred issues and merged ninety pull requests.",
+    "id": "earned-length",
+    "text": "Some will argue that long works allow for depth, world-building and texture. True, but that is an argument for substance. Depth earns its length; filler merely spends it.",
     "marks": [
       {
         "guideline": "Straw men",
-        "quote": "People often assume the code is the hard part. It's not."
+        "quote": "Some will argue that long works allow for depth, world-building and texture. True, but that is an argument for substance."
+      },
+      {
+        "guideline": "Verdict closers",
+        "quote": "Depth earns its length; filler merely spends it."
+      }
+    ]
+  },
+  {
+    "id": "clarity",
+    "text": "What suffers is clarity, and clarity is not a lesser virtue. It is the hardest one. Saying a difficult thing simply requires knowing exactly what you mean, and pretension is often a way of avoiding that knowledge. It permits vagueness to pass as depth and lets the writer hide behind sound.",
+    "marks": [
+      {
+        "guideline": "Reveal frames",
+        "quote": "What suffers is clarity"
+      },
+      {
+        "guideline": "Deny, then assert",
+        "quote": "clarity is not a lesser virtue. It is the hardest one."
+      }
+    ]
+  },
+  {
+    "id": "first-roads",
+    "text": "For centuries she spoke beneath painted ceilings. Then, one spring, she ordered a tent, a retinue, and a map of the continent. The ministers objected that the roads were unsafe. She told them to make the roads safe. This was how the first roads were made: by frightened men carrying shovels ahead of a child.",
+    "marks": [
+      {
+        "guideline": "Reveal frames",
+        "quote": "This was how the first roads were made: by frightened men carrying shovels ahead of a child."
+      }
+    ]
+  },
+  {
+    "id": "political-philosophy",
+    "text": "What draws me to political philosophy is its refusal to settle for slogans. Public debate often rewards certainty, yet the most pressing questions of our time, about freedom and security, individual rights and collective obligation, the limits of tolerance, resist easy answers. Political philosophy offers the tools to examine these tensions honestly: to define terms, test arguments against hard cases, and take seriously views I find uncomfortable.",
+    "marks": [
+      {
+        "guideline": "Reveal frames",
+        "quote": "What draws me to political philosophy is its refusal to settle for slogans."
+      }
+    ]
+  },
+  {
+    "id": "four-orders",
+    "text": "By dawn the woman came out of the wreckage herself. She emerged gray as flour and steaming in the cold, and she gave one order, in four parts: search east, search west, search south, search north. Bring him back alive. Bring him back unharmed. She said unharmed twice, the way a priest says the name of a god he privately doubts.",
+    "marks": [
+      {
+        "guideline": "The number before the noun",
+        "quote": "she gave one order, in four parts: search east, search west, search south, search north."
+      },
+      {
+        "guideline": "Short punchy bursts",
+        "quote": "Bring him back alive. Bring him back unharmed."
+      }
+    ]
+  },
+  {
+    "id": "shell-model",
+    "text": "The experimental findings were further examined through shell model calculations performed with three effective interactions: SDI, KB and M3Y. The SDI interaction produced spectra indicative of regular dynamics, whereas the KB and M3Y interactions yielded chaoticity parameters f close to the experimental values, supporting the conclusion that nuclear many-body systems exhibit chaotic behavior.",
+    "marks": [
+      {
+        "guideline": "The number before the noun",
+        "quote": "The experimental findings were further examined through shell model calculations performed with three effective interactions: SDI, KB and M3Y."
+      }
+    ]
+  },
+  {
+    "id": "lp-batches",
+    "text": "The evaluation considers three LP types: initial basic solution feasible, initial basic solution infeasible, and feasible region as Hyperbox. For Type 1, the maximum speedup Q is 18.3× with a batch of 50,000 LPs of size 100, with 100 variables and 100 constraints. The maximum speedup Q for Type 2 is 12× with a batch of 10,000 LPs of size 200. For Type 3, the speedup Q reaches 63× with a batch of nearly 4 million LPs of size 5, and Q is 34× with 6 million LPs of size 28.",
+    "marks": [
+      {
+        "guideline": "The number before the noun",
+        "quote": "The evaluation considers three LP types: initial basic solution feasible, initial basic solution infeasible, and feasible region as Hyperbox."
+      }
+    ]
+  },
+  {
+    "id": "deeper-problem",
+    "text": "We often complain that films are too long, television series drag on for too many seasons, and novels could lose a hundred pages without suffering. The usual explanations are commercial: cinemas want epics, publishers want substantial volumes, and streaming services need hours of content. But the deeper problem is simpler and more artistic. Filler has become an accepted substitute for development.",
+    "marks": [
+      {
+        "guideline": "Straw men",
+        "quote": "The usual explanations are commercial: cinemas want epics, publishers want substantial volumes, and streaming services need hours of content."
       },
       {
         "guideline": "Announcements",
-        "quote": "Here's the hard part: saying no to features."
-      },
-      {
-        "guideline": "Abstractions acting like people",
-        "quote": "The issue tracker demands an answer within a day."
+        "quote": "But the deeper problem is simpler and more artistic."
       }
     ]
   },
   {
-    "id": "bakery",
-    "text": "Ana opened her bakery on Mill Street in 2019. She bakes sourdough, rye and a few cakes on weekends. In 2022 she raised her prices by ten percent, losing a handful of regulars but keeping the shop open. What kept the shop alive was the wholesale deal with two cafes. The rent may rise again, which would mean another increase. She opens at seven every day except Monday.",
+    "id": "editing-truth",
+    "text": "There is a persistent, romantic myth about the writer: an inspired genius struck by lightning, frantically scribbling pristine prose onto the page before collapsing, masterpiece complete. It is a seductive fantasy, but it is utterly false. The hard truth of the craft is simple: writing is editing, and writers who refuse to edit are, without exception, bad writers.",
     "marks": [
-      {
-        "guideline": "Trailing consequences",
-        "quote": "In 2022 she raised her prices by ten percent, losing a handful of regulars but keeping the shop open."
-      },
-      {
-        "guideline": "Reveal frames",
-        "quote": "What kept the shop alive was the wholesale deal with two cafes."
-      }
-    ]
-  },
-  {
-    "id": "match",
-    "text": "United lost two to one at home on Saturday. The home side had more of the ball for most of the game. The defense didn't fail. The midfield did. There were two mistakes. The first was a short back pass. The second was a missed header. Here is the key point: the coach made no change until the eightieth minute. The next game is away at Leicester.",
-    "marks": [
-      {
-        "guideline": "Deny, then assert",
-        "quote": "The defense didn't fail. The midfield did."
-      },
-      {
-        "guideline": "The number before the noun",
-        "quote": "There were two mistakes. The first was a short back pass. The second was a missed header."
-      },
-      {
-        "guideline": "Pointing at significance",
-        "quote": "Here is the key point: the coach made no change until the eightieth minute."
-      }
-    ]
-  },
-  {
-    "id": "study",
-    "text": "The study followed 2,000 adults in Denmark for ten years. Those who cycled to work had fewer heart attacks than those who drove. They were healthier because their health was better. You could read this as proof that cycling prevents heart disease. That reading is wrong. Somebody chose to leave income out of the model. The authors plan a second study with income data.",
-    "marks": [
-      {
-        "guideline": "Circular reasons",
-        "quote": "They were healthier because their health was better."
-      },
       {
         "guideline": "Straw men",
-        "quote": "You could read this as proof that cycling prevents heart disease. That reading is wrong."
+        "quote": "It is a seductive fantasy, but it is utterly false."
       },
       {
-        "guideline": "Unnamed somebody",
-        "quote": "Somebody chose to leave income out of the model."
+        "guideline": "Announcements",
+        "quote": "The hard truth of the craft is simple:"
       }
     ]
   },
   {
-    "id": "moving",
-    "text": "We moved from Lyon to Porto in March. The movers took two days to pack the flat and four to drive the truck south. Our daughter started at the local school a week later. She speaks some Portuguese now and corrects my grammar at dinner. The flat is smaller, but it has a balcony that gets the evening sun.",
+    "id": "arithmetic",
+    "text": "Then she understood something that would have broken a lesser mind: this was not an accident of ice or storm. This was human nature expressing itself with perfect fidelity. Given hunger and fear and a ledge too small for everyone, people become arithmetic. They subtract. The only way to keep it from happening again was to change what people were.",
+    "marks": [
+      {
+        "guideline": "Announcements",
+        "quote": "Then she understood something that would have broken a lesser mind:"
+      },
+      {
+        "guideline": "Deny, then assert",
+        "quote": "this was not an accident of ice or storm. This was human nature expressing itself with perfect fidelity."
+      },
+      {
+        "guideline": "Short punchy bursts",
+        "quote": "They subtract."
+      }
+    ]
+  },
+  {
+    "id": "the-rib",
+    "text": "They came one by one, then in pairs, all of them struggling against the water and against the carcass, which offered no handholds and no mercy. She knocked them back as long as she could. Each attack weakened her. The old pain returned. Her arms trembled. The rib grew heavy.",
+    "marks": [
+      {
+        "guideline": "Short punchy bursts",
+        "quote": "Each attack weakened her. The old pain returned. Her arms trembled. The rib grew heavy."
+      }
+    ]
+  },
+  {
+    "id": "seasoning",
+    "text": "The meat of fiction is what happens to people: what they risk, what they lose, what they become. Everything else is seasoning. A good cook knows that too much seasoning ruins the dish, and a good writer should know that too much scenery ruins the story. Readers do not return to novels for the wallpaper. They return for the people standing in front of it, and for the terrible, beautiful things those people do.",
+    "marks": [
+      {
+        "guideline": "Reveal frames",
+        "quote": "The meat of fiction is what happens to people: what they risk, what they lose, what they become."
+      },
+      {
+        "guideline": "Verdict closers",
+        "quote": "Everything else is seasoning."
+      },
+      {
+        "guideline": "Deny, then assert",
+        "quote": "Readers do not return to novels for the wallpaper. They return for the people standing in front of it, and for the terrible, beautiful things those people do."
+      }
+    ]
+  },
+  {
+    "id": "music-studio",
+    "text": "The studio will offer hands-on instruction in recording, songwriting, beat-making and audio engineering. Participants will have opportunities to work with experienced music professionals, collaborate with peers and develop projects of their own. The space is intended to help young artists build technical skills and confidence, whether they hope to pursue a career in music or simply want an outlet for self-expression.",
     "marks": []
   },
   {
-    "id": "flood",
-    "text": "The river rose above the old bridge on Thursday night. Firefighters moved twelve families from the low streets to the sports hall. The water reached the bakery on Main Street but stopped short of the school. By Saturday morning it had fallen back below the warning line. The council will pay for cleaning crews in the worst streets next week.",
+    "id": "used-corolla",
+    "text": "The biggest advantage you will have is ownership cost. Fuel economy is excellent, meaning your weekly gas expense will stay predictable. Insurance rates on Corollas are generally modest because they are safe, standard commuter cars rather than high-risk speed machines. When something does eventually wear out, replacement parts are everywhere and dirt cheap. Practically any independent mechanic knows how to work on a 2018 Corolla blindfolded, so you will never have to pay exorbitant dealership labor rates.",
+    "marks": []
+  },
+  {
+    "id": "print-dialog",
+    "text": "Select the \"Printer\" drop-down box, then select the printer name. In the \"Copies\" input, enter the desired count. Non-\"Pages\" configurations require selecting \"Show Details\" first. Under \"Pages\", choose specific pages or \"All\" for the entire document. Under \"Paper size\", adjust margins for varying paper dimensions. Under \"Orientation\", select vertical or horizontal. Under \"Number of sides\", select single-sided (one page per sheet) or double-sided (both sides of sheet).",
     "marks": []
   }
 ]
